@@ -38,7 +38,13 @@
     }
     void addWord()
     {
-
+      Console.Clear();
+      Console.WriteLine("Please enter a word to add to the list:");
+      Console.WriteLine();
+      string? word = Console.ReadLine();
+      words.Add(word!);
+      Console.WriteLine();
+      Console.WriteLine($"The word '{word}' has been added to the list!");
     }
 
     void removeWord()
