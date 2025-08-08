@@ -59,7 +59,6 @@
       if (words.Contains(removingWord!))
       {
         words.Remove(removingWord!);
-        Console.WriteLine();
         Console.WriteLine($"The word '{removingWord}' has been removed from the list!");
         Thread.Sleep(2000);
       }
@@ -72,6 +71,16 @@
 
     void showList()
     {
+      Console.Clear();
+      Console.WriteLine("Here is the current word list:");
+      Console.WriteLine();
+      foreach (string word in words)
+      {
+        Console.WriteLine($"- {word}");
+      }
+      Console.WriteLine();
+      Console.WriteLine("Press any key to return to the menu.");
+      Console.ReadKey();
     }
   }
 }
