@@ -8,6 +8,7 @@
 
     while(isRunning)
     {
+      Console.Clear();
       Console.WriteLine("What would you like to do?");
       Console.WriteLine("- - - - - - - - - - - - - -");
       Console.WriteLine("1. Add a word to the list.");
@@ -45,10 +46,28 @@
       words.Add(word!);
       Console.WriteLine();
       Console.WriteLine($"The word '{word}' has been added to the list!");
+      Thread.Sleep(2000);
     }
 
     void removeWord()
     {
+      Console.Clear();
+      Console.WriteLine("Please enter a word to remove from the list:");
+      Console.WriteLine();
+      string? removingWord = Console.ReadLine();
+      Console.WriteLine();
+      if (words.Contains(removingWord!))
+      {
+        words.Remove(removingWord!);
+        Console.WriteLine();
+        Console.WriteLine($"The word '{removingWord}' has been removed from the list!");
+        Thread.Sleep(2000);
+      }
+      else
+      {
+        Console.WriteLine($"The word '{removingWord}' was not found in the list.");
+        Thread.Sleep(2000);
+      }
     }
 
     void showList()
